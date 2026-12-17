@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Events — EVOQ{% endblock %}
+{% block content %}
+<section class="section-pad">
+    <div class="container">
+        <p class="eyebrow mb-2">Events</p>
+        <h1 class="display-5 mb-4">Upcoming &amp; Past Events</h1>
+
+        <form method="get" class="row g-2 mb-4">
+            <div class="col-md-4">
+                <input type="text" class="form-control" name="q" value="{{ q }}" placeholder="Search events...">
+            </div>
+            <div class="col-md-3">
+                <select class="form-select" name="status">
+                    <option value="all" {% if status_filter == 'all' %}selected{% endif %}>All Statuses</option>
+                    <option value="open" {% if status_filter == 'open' %}selected{% endif %}>Open</option>
+                    <option value="upcoming" {% if status_filter == 'upcoming' %}selected{% endif %}>Upcoming</option>
+                    <option value="completed" {% if status_filter == 'completed' %}selected{% endif %}>Completed</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <select class="form-select" name="category">
+                    <option value="">All Categories</option>
+                    {% for cat in categories %}
+                    <option value="{{ cat.slug }}" {% if cat_slug == cat.slug %}selected{% endif %}>{{ cat.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-evoq-primary w-100">Filter</button>
+            </div>
+        </form>
+
+        {% if events %}
+        <div class="row g-4">
+            {% for ev in events %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card-evoq p-4 h-100 d-flex flex-column">
+                    <span class="eyebrow mb-2">{{ ev.category.name if ev.category else 'Event' }} &middot; {{ ev.status|upper }}</span>
+                    <h2 class="h5 mb-2">{{ ev.title }}</h2>
+                    <p class="small text-muted flex-grow-1">{{ ev.summary }}</p>
+                    <div class="small text-muted mb-3">
+                        {% if ev.city %}<span>{{ ev.city }}</span>{% endif %}
+                        {% if ev.fee_inr and ev.fee_inr > 0 %} &middot; INR {{ "{:,.2f}".format(ev.fee_inr) }}{% else %} &middot; Free{% endif %}
+                    </div>
+                    <a href="{{ url_for('events.detail', slug=ev.slug) }}" class="btn btn-evoq-outline btn-sm">View Details</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="card-evoq p-5 text-center">
+            <h2 class="h5 mb-2">No events published yet</h2>
+            <p class="text-muted mb-3">Check back soon for upcoming EVOQ competitions and workshops, or request a quote to organize one.</p>
+            <a href="{{ url_for('quotes.request_quote') }}" class="btn btn-evoq-primary">Request a Quote</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

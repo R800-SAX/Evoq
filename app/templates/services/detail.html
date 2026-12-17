@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ service.name }} — EVOQ{% endblock %}
+{% block content %}
+<section class="section-pad">
+    <div class="container">
+        <p class="eyebrow mb-2">{{ service.category }}</p>
+        <h1 class="display-5 mb-3">{{ service.name }}</h1>
+        <p class="lead text-muted mb-4" style="max-width: 760px;">{{ service.full_description or service.short_description }}</p>
+        <a href="{{ url_for('quotes.request_quote', category=service.slug) }}" class="btn btn-evoq-primary mb-5">Request a Quote for {{ service.name }}</a>
+
+        {% if deliverables %}
+        <div class="row g-4">
+            {% for item in deliverables %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card-evoq p-4 h-100">
+                    <h2 class="h5 mb-2">{{ item.title }}</h2>
+                    <p class="small text-muted mb-0">{{ item.desc }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}{{ event.title }} — EVOQ{% endblock %}
+{% block content %}
+<section class="section-pad">
+    <div class="container">
+        <div class="row gy-4">
+            <div class="col-lg-8">
+                <p class="eyebrow mb-2">{{ event.category.name if event.category else 'Event' }}</p>
+                <h1 class="display-5 mb-3">{{ event.title }}</h1>
+                <p class="lead text-muted mb-4">{{ event.summary }}</p>
+                {% if event.description %}
+                <div class="card-evoq p-4 mb-4">
+                    <h2 class="h5 mb-2">About this Event</h2>
+                    <p class="mb-0" style="white-space: pre-line;">{{ event.description }}</p>
+                </div>
+                {% endif %}
+            </div>
+            <div class="col-lg-4">
+                <div class="card-evoq p-4">
+                    <h2 class="h5 mb-3">Registration</h2>
+                    <p class="small text-muted mb-2">Venue: <strong>{{ event.venue or event.city or 'TBA' }}</strong></p>
+                    <p class="small text-muted mb-2">Fee: <strong>{% if event.fee_inr and event.fee_inr > 0 %}INR {{ "{:,.2f}".format(event.fee_inr) }}{% else %}Free{% endif %}</strong></p>
+                    {% if event.spots_remaining is not none %}
+                    <p class="small text-muted mb-3">Spots remaining: <strong>{{ event.spots_remaining }}</strong></p>
+                    {% endif %}
+
+                    {% if existing_reg %}
+                        <div class="alert alert-success small mb-0">
+                            Registered ({{ existing_reg.registration_code }}) &middot; Status: {{ existing_reg.status }}
+                        </div>
+                    {% elif current_user.is_authenticated %}
+                        <form method="post" action="{{ url_for('events.register', slug=event.slug) }}">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            {% if event.is_team_event %}
+                            <div class="mb-2">
+                                <label class="form-label small" for="team_name">Team Name *</label>
+                                <input type="text" class="form-control form-control-sm" id="team_name" name="team_name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small" for="weight_category">Weight Category</label>
+                                <input type="text" class="form-control form-control-sm" id="weight_category" name="weight_category" placeholder="e.g. 15kg">
+                            </div>
+                            {% endif %}
+                            <button type="submit" class="btn btn-evoq-primary w-100">Register Now</button>
+                        </form>
+                    {% else %}
+                        <a href="{{ url_for('auth.login', next=request.path) }}" class="btn btn-evoq-primary w-100">Sign In to Register</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

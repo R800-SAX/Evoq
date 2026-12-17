@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}FAQ — EVOQ{% endblock %}
+{% block content %}
+<section class="section-pad">
+    <div class="container" style="max-width: 800px;">
+        <p class="eyebrow mb-2">FAQ</p>
+        <h1 class="h1 mb-4">Frequently Asked Questions</h1>
+        <div class="card-evoq p-4 mb-3">
+            <h2 class="h5">Do I need an account to request a quote?</h2>
+            <p class="text-muted mb-0">No. Anyone can submit a quote request at <a href="{{ url_for('quotes.request_quote') }}">Request a Quote</a> without logging in.</p>
+        </div>
+        <div class="card-evoq p-4 mb-3">
+            <h2 class="h5">Can I book individual services instead of a full event package?</h2>
+            <p class="text-muted mb-0">Yes. Services such as Media &amp; Production, Technical Support, Judge Support, or Team Participation Support can be booked independently or combined.</p>
+        </div>
+        <div class="card-evoq p-4 mb-3">
+            <h2 class="h5">How does EVOQ handle RoboWars safety and arena coordination?</h2>
+            <p class="text-muted mb-0">EVOQ coordinates RoboWars competition operations, rulebooks, inspection procedures, and event logistics. Arena setup and specialized equipment arrangements are coordinated according to agreed event scope, and final safety arrangements are confirmed for each event with qualified personnel.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

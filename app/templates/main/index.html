@@ -1,0 +1,278 @@
+{% extends "base.html" %}
+{% block title %}EVOQ — Experiences Beyond Expectations{% endblock %}
+
+{% block content %}
+<!-- Cinematic Hero -->
+<section class="hero-cinematic">
+    <div class="container py-5">
+        <div class="row">
+            <div class="col-lg-8">
+                <p class="eyebrow mb-3">EVOQ &middot; Experiences Beyond Expectations</p>
+                <h1 class="display-3 text-white mb-3">Every Event Has a Story. Let's Make Yours Memorable.</h1>
+                <p class="lead text-light opacity-75 mb-4" style="max-width: 650px;">
+                    From exciting college festivals and high-energy technical competitions to corporate
+                    gatherings and personal celebrations, EVOQ brings ideas, people and experiences together.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="{{ url_for('main.contact') }}" class="btn btn-evoq-gold btn-lg">Plan Your Event</a>
+                    <a href="{{ url_for('services.index') }}" class="btn btn-evoq-outline-light btn-lg">Explore Our Services</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 1. Short Introduction to EVOQ -->
+<section class="section-pad section-white">
+    <div class="container">
+        <div class="row align-items-center gy-4">
+            <div class="col-lg-5">
+                <p class="eyebrow mb-2">About EVOQ</p>
+                <h2 class="display-6 mb-0">Turning Ideas Into Experiences.</h2>
+            </div>
+            <div class="col-lg-7">
+                <p class="text-muted mb-3">
+                    EVOQ is an emerging event management startup focused on creating meaningful and
+                    memorable experiences. From college festivals and corporate gatherings to private
+                    celebrations and technical competitions, we aim to make event planning simpler,
+                    more organized and more impactful.
+                </p>
+                <a href="{{ url_for('main.about') }}" class="fw-semibold text-decoration-none" style="color: var(--evoq-black);">
+                    Read our story &rarr;
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 2. What We Organize -->
+<section id="organize" class="section-pad">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-end flex-wrap mb-4 gap-3">
+            <div>
+                <p class="eyebrow mb-2">What We Organize</p>
+                <h2 class="h1 mb-0">Events tailored to your audience.</h2>
+            </div>
+            <a href="{{ url_for('main.contact') }}" class="btn btn-evoq-outline-dark btn-sm">Plan Your Event</a>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="card-evoq h-100">
+                    <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=800&q=75" alt="College & University Events" class="category-card-img" loading="lazy">
+                    <div class="p-4">
+                        <h3 class="h5 mb-2">College &amp; University Events</h3>
+                        <ul class="list-unstyled small text-muted mb-0">
+                            <li>&bull; College Festivals</li>
+                            <li>&bull; Technical Festivals</li>
+                            <li>&bull; Cultural Events</li>
+                            <li>&bull; Freshers and Farewell</li>
+                            <li>&bull; Competitions &amp; Tournaments</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card-evoq h-100">
+                    <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=800&q=75" alt="Corporate Events" class="category-card-img" loading="lazy">
+                    <div class="p-4">
+                        <h3 class="h5 mb-2">Corporate Events</h3>
+                        <ul class="list-unstyled small text-muted mb-0">
+                            <li>&bull; Corporate Gatherings</li>
+                            <li>&bull; Annual Celebrations</li>
+                            <li>&bull; Conferences</li>
+                            <li>&bull; Award Ceremonies</li>
+                            <li>&bull; Team Events</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card-evoq h-100">
+                    <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=75" alt="Private Celebrations" class="category-card-img" loading="lazy">
+                    <div class="p-4">
+                        <h3 class="h5 mb-2">Private Celebrations</h3>
+                        <ul class="list-unstyled small text-muted mb-0">
+                            <li>&bull; Birthday Parties</li>
+                            <li>&bull; Anniversary Celebrations</li>
+                            <li>&bull; New Year Parties</li>
+                            <li>&bull; Theme Parties</li>
+                            <li>&bull; Private Gatherings</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card-evoq h-100">
+                    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=75" alt="Technical & Robotics Events" class="category-card-img" loading="lazy">
+                    <div class="p-4">
+                        <h3 class="h5 mb-2">Technical &amp; Robotics Events</h3>
+                        <p class="small text-muted mb-2">From competitive robotics arenas to hands-on technical challenges, we help bring engineering, innovation and excitement to life.</p>
+                        <ul class="list-unstyled small text-muted mb-2">
+                            <li>&bull; RoboWars &amp; RoboSoccer</li>
+                            <li>&bull; RoboHurdle Race &amp; RC Events</li>
+                            <li>&bull; Robotics &amp; Hardware Challenges</li>
+                            <li>&bull; Technical Workshops &amp; Demos</li>
+                        </ul>
+                        <p class="small text-muted mb-2"><em>Specialized robotics arena requirements are coordinated with collaboration partner Robo Battleground.</em></p>
+                        <a href="{{ url_for('main.brochure') }}" target="_blank" rel="noopener noreferrer" class="small fw-semibold text-decoration-none" style="color: var(--evoq-gold);">View Technical Brochure (PDF) &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3. Our Services Showcase -->
+<section class="section-pad section-dark">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-end flex-wrap mb-4 gap-3">
+            <div>
+                <p class="eyebrow mb-2">Our Services</p>
+                <h2 class="h1 mb-0">Focused capabilities for seamless execution.</h2>
+            </div>
+            <a href="{{ url_for('services.index') }}" class="btn btn-evoq-outline-light btn-sm">Explore All Services</a>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="p-4 h-100 rounded border border-secondary">
+                    <span class="eyebrow">01</span>
+                    <h3 class="h5 mt-2 mb-2 text-white">Event Planning &amp; Management</h3>
+                    <p class="small text-secondary mb-0">Event conceptualization, planning, scheduling and complete coordination.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="p-4 h-100 rounded border border-secondary">
+                    <span class="eyebrow">02</span>
+                    <h3 class="h5 mt-2 mb-2 text-white">Venue &amp; Decoration</h3>
+                    <p class="small text-secondary mb-0">Venue selection, theme-based decoration and event setup arrangements.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="p-4 h-100 rounded border border-secondary">
+                    <span class="eyebrow">03</span>
+                    <h3 class="h5 mt-2 mb-2 text-white">Photography &amp; Videography</h3>
+                    <p class="small text-secondary mb-0">Professional event photography, video coverage, highlight videos and memorable event documentation.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="p-4 h-100 rounded border border-secondary">
+                    <span class="eyebrow">04</span>
+                    <h3 class="h5 mt-2 mb-2 text-white">Media Coverage &amp; Promotion</h3>
+                    <p class="small text-secondary mb-0">Media coordination, event publicity, digital promotion and social media visibility, arranged according to requirements and availability.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="p-4 h-100 rounded border border-secondary">
+                    <span class="eyebrow">05</span>
+                    <h3 class="h5 mt-2 mb-2 text-white">Technical &amp; Event Support</h3>
+                    <p class="small text-secondary mb-0">Sound, lighting arrangements, technical requirements, event logistics and on-ground execution.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="p-4 h-100 rounded border border-secondary">
+                    <span class="eyebrow">06</span>
+                    <h3 class="h5 mt-2 mb-2 text-white">Guest &amp; Team Coordination</h3>
+                    <p class="small text-secondary mb-0">Guest management, registration, participant coordination and event-day support.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 4. Our Experience & Collaboration -->
+<section id="experience" class="section-pad section-white">
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col-lg-8">
+                <p class="eyebrow mb-2">Our Experience</p>
+                <h2 class="h1 mb-2">Experience That Shapes Our Approach.</h2>
+                <p class="text-muted mb-0">Our founders bring individual hands-on experience in organizing, leading, and coordinating college and technical events.</p>
+            </div>
+        </div>
+        <div class="row g-4 mb-5">
+            <div class="col-md-4">
+                <div class="card-evoq p-4 h-100">
+                    <h3 class="h5 mb-1">Rajyawardhan Saxena</h3>
+                    <p class="eyebrow mb-3">Co-Founder</p>
+                    <ul class="small text-muted ps-3 mb-0">
+                        <li>Organizing college events since 2024.</li>
+                        <li>Former Technical Head, Rhythm'26.</li>
+                        <li>Former Hardware Head, Innov8'25.</li>
+                        <li>Former President of Bot Brigade.</li>
+                        <li>Experience in team leadership, event coordination, technical event management and execution.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card-evoq p-4 h-100">
+                    <h3 class="h5 mb-1">Piyush Mahipal</h3>
+                    <p class="eyebrow mb-3">Co-Founder</p>
+                    <ul class="small text-muted ps-3 mb-0">
+                        <li>Experience in organizing and coordinating college events.</li>
+                        <li>Involved in event planning and execution.</li>
+                        <li>Contributes to team coordination and operational activities.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card-evoq p-4 h-100">
+                    <h3 class="h5 mb-1">Lakshya Chandera</h3>
+                    <p class="eyebrow mb-3">Co-Founder</p>
+                    <ul class="small text-muted ps-3 mb-0">
+                        <li>Experience in college event organization and coordination.</li>
+                        <li>Involved in event planning and execution.</li>
+                        <li>Contributes to operational coordination.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- 5. Our Team -->
+<section id="team" class="section-pad">
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col-lg-8">
+                <p class="eyebrow mb-2">Our Team</p>
+                <h2 class="h1 mb-2">The Founders Behind EVOQ</h2>
+                <p class="text-muted">Three co-founders united by a shared commitment to thoughtful planning and reliable execution.</p>
+            </div>
+        </div>
+        <div class="row g-4">
+            {% for founder in founders %}
+            <div class="col-md-4">
+                <div class="card-evoq p-3 h-100">
+                    <div class="founder-portrait-wrap mb-3">
+                        {% if founder.photo_filename %}
+                        <img src="{{ url_for('static', filename='images/founders/' + founder.photo_filename) }}"
+                             alt="{{ founder.name }}"
+                             style="object-position: {{ founder.object_position or '50% 20%' }};"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <span class="founder-initials" style="display:none;">{{ founder.name.split()[0][0] }}{{ founder.name.split()[-1][0] }}</span>
+                        {% else %}
+                        <span class="founder-initials">{{ founder.name.split()[0][0] }}{{ founder.name.split()[-1][0] }}</span>
+                        {% endif %}
+                    </div>
+                    <h3 class="h5 mb-1">{{ founder.name }}</h3>
+                    <p class="small text-muted mb-0">{{ founder.designation }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Strong Contact CTA -->
+<section class="section-pad section-dark">
+    <div class="container text-center">
+        <p class="eyebrow mb-2">Start Planning</p>
+        <h2 class="display-6 text-white mb-3">Ready to create an experience beyond expectations?</h2>
+        <p class="text-secondary mb-4 mx-auto" style="max-width: 600px;">
+            Tell us about your college festival, corporate gathering, private celebration, or technical competition.
+        </p>
+        <a href="{{ url_for('main.contact') }}" class="btn btn-evoq-gold btn-lg">Start Planning Your Event</a>
+    </div>
+</section>
+{% endblock %}

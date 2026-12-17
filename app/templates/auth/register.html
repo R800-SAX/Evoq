@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Register — EVOQ{% endblock %}
+{% block content %}
+<section class="section-pad">
+    <div class="container" style="max-width: 500px;">
+        <div class="card-evoq p-4 p-lg-5">
+            <h1 class="h3 mb-3">Create Account</h1>
+            <form method="post">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <div class="mb-3">
+                    <label class="form-label" for="full_name">Full Name *</label>
+                    <input type="text" class="form-control" id="full_name" name="full_name" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="email">Email *</label>
+                    <input type="email" class="form-control" id="email" name="email" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="phone">Phone</label>
+                    <input type="tel" class="form-control" id="phone" name="phone">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="organization">Organization</label>
+                    <input type="text" class="form-control" id="organization" name="organization">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="password">Password (min 8 chars) *</label>
+                    <input type="password" class="form-control" id="password" name="password" required minlength="8">
+                </div>
+                <div class="mb-4">
+                    <label class="form-label" for="confirm_password">Confirm Password *</label>
+                    <input type="password" class="form-control" id="confirm_password" name="confirm_password" required minlength="8">
+                </div>
+                <button type="submit" class="btn btn-evoq-primary w-100 mb-3">Create Account</button>
+            </form>
+            <p class="small text-muted text-center mb-0">Already have an account? <a href="{{ url_for('auth.login') }}">Sign In</a></p>
+        </div>
+    </div>
+</section>
+{% endblock %}

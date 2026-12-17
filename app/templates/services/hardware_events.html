@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Hardware Events — EVOQ{% endblock %}
+{% block content %}
+<section class="section-pad">
+    <div class="container">
+        <p class="eyebrow mb-2">Hardware &amp; Robotics</p>
+        <h1 class="display-5 mb-3">Hardware Events</h1>
+        <p class="lead text-muted mb-5" style="max-width: 720px;">
+            Structured competition operations for RoboSoccer, RoboHurdle Race, and RC Events.
+        </p>
+        <div class="row g-4">
+            {% for svc in sub_services %}
+            <div class="col-md-4">
+                <div class="card-evoq p-4 h-100 d-flex flex-column">
+                    <h2 class="h5 mb-2">{{ svc.name }}</h2>
+                    <p class="small text-muted flex-grow-1">{{ svc.full_description or svc.short_description }}</p>
+                    <div class="d-flex gap-3 mt-3">
+                        <a href="{{ url_for('services.detail', slug=svc.slug) }}" class="small fw-semibold text-decoration-none" style="color: var(--evoq-forest);">Details &rarr;</a>
+                        <a href="{{ url_for('quotes.request_quote', category=svc.slug) }}" class="small text-muted text-decoration-none">Request Quote</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

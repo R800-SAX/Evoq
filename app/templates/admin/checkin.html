@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}QR Check-in — EVOQ Admin{% endblock %}
+{% block content %}
+<section class="section-pad">
+    <div class="container" style="max-width: 540px;">
+        <h1 class="h2 mb-3">Ticket Check-in</h1>
+        {% if result_msg %}
+        <div class="alert alert-{{ result_msg[0] }}">{{ result_msg[1] }}</div>
+        {% endif %}
+        <form method="post" class="card-evoq p-4">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="mb-3">
+                <label class="form-label" for="token">Ticket Token</label>
+                <input type="text" class="form-control" id="token" name="token" placeholder="Paste or scan QR token" required>
+            </div>
+            <button type="submit" class="btn btn-evoq-primary">Check In</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

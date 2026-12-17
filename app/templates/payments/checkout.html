@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Checkout — EVOQ{% endblock %}
+{% block content %}
+<section class="section-pad">
+    <div class="container" style="max-width: 600px;">
+        <div class="card-evoq p-4">
+            <p class="eyebrow mb-1">Registration Payment</p>
+            <h1 class="h3 mb-3">{{ registration.event.title }}</h1>
+            <p class="small text-muted mb-3">Registration Code: <strong>{{ registration.registration_code }}</strong></p>
+            <p class="fs-5 fw-bold mb-4">Amount: INR {{ "{:,.2f}".format(registration.event.fee_inr) }}</p>
+
+            {% if not razorpay_ready %}
+                <div class="alert alert-warning small">
+                    Razorpay is not configured in this environment. Payments are currently disabled.
+                </div>
+            {% else %}
+                <form method="post">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="btn btn-evoq-primary w-100">Create Payment Order</button>
+                </form>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

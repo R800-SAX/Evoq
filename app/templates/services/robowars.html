@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}RoboWars — EVOQ{% endblock %}
+{% block content %}
+<section class="section-pad">
+    <div class="container">
+        <p class="eyebrow mb-2">Combat Robotics</p>
+        <h1 class="display-5 mb-3">From arena setup to the final battle.</h1>
+        <p class="lead text-muted mb-4" style="max-width: 760px;">
+            EVOQ offers coordinated RoboWars event solutions, bringing together technical support,
+            competition management, arena coordination and participant engagement according to agreed event scope.
+        </p>
+        <div class="d-flex flex-wrap gap-3 mb-5">
+            <a href="{{ url_for('quotes.request_quote', category='robowars') }}" class="btn btn-evoq-primary">Request a Quote</a>
+            <a href="{{ url_for('quotes.request_quote', category='robowars') }}" class="btn btn-evoq-outline">Organize a RoboWar</a>
+        </div>
+
+        <div class="row g-4 mb-5">
+            {% for item in deliverables %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card-evoq p-4 h-100">
+                    <h2 class="h5 mb-2">{{ item.title }}</h2>
+                    <p class="small text-muted mb-0">{{ item.desc }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

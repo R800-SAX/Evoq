@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block title %}Request a Quote — EVOQ{% endblock %}
+{% block content %}
+<section class="section-pad">
+    <div class="container" style="max-width: 820px;">
+        <p class="eyebrow mb-2">Quotation Request</p>
+        <h1 class="display-5 mb-2">Request a Quote</h1>
+        <p class="text-muted mb-4">Share your event details below. No account is required, and we do not display fabricated prices—our team will review scope and availability before preparing an itemized quotation.</p>
+
+        <form method="post" class="card-evoq p-4 p-lg-5" id="quoteForm">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="submission_token" value="{{ submission_token }}">
+            <div style="display:none;" aria-hidden="true">
+                <label for="website">Website</label>
+                <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label class="form-label" for="full_name">Full Name *</label>
+                    <input type="text" class="form-control {% if errors.full_name %}is-invalid{% endif %}" id="full_name" name="full_name" value="{{ form_data.get('full_name', '') }}" required maxlength="120">
+                    {% if errors.full_name %}<div class="invalid-feedback">{{ errors.full_name }}</div>{% endif %}
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="organization">Organization (optional for individuals)</label>
+                    <input type="text" class="form-control" id="organization" name="organization" value="{{ form_data.get('organization', '') }}" maxlength="150">
+                </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label class="form-label" for="email">Email *</label>
+                    <input type="email" class="form-control {% if errors.email %}is-invalid{% endif %}" id="email" name="email" value="{{ form_data.get('email', '') }}" required maxlength="150">
+                    {% if errors.email %}<div class="invalid-feedback">{{ errors.email }}</div>{% endif %}
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="phone">Phone *</label>
+                    <input type="tel" class="form-control {% if errors.phone %}is-invalid{% endif %}" id="phone" name="phone" value="{{ form_data.get('phone', '') }}" required maxlength="20">
+                    {% if errors.phone %}<div class="invalid-feedback">{{ errors.phone }}</div>{% endif %}
+                </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label class="form-label" for="event_type">Event Type *</label>
+                    <select class="form-select {% if errors.event_type %}is-invalid{% endif %}" id="event_type" name="event_type" required>
+                        <option value="">Select event type...</option>
+                        {% for et in event_types %}
+                        <option value="{{ et }}" {% if prefilled_type == et or form_data.get('event_type') == et %}selected{% endif %}>{{ et }}</option>
+                        {% endfor %}
+                    </select>
+                    {% if errors.event_type %}<div class="invalid-feedback">{{ errors.event_type }}</div>{% endif %}
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="city_venue">City / Venue *</label>
+                    <input type="text" class="form-control {% if errors.city_venue %}is-invalid{% endif %}" id="city_venue" name="city_venue" value="{{ form_data.get('city_venue', '') }}" required maxlength="200">
+                    {% if errors.city_venue %}<div class="invalid-feedback">{{ errors.city_venue }}</div>{% endif %}
+                </div>
+            </div>
+
+            <div class="row g-3 mb-3 align-items-end">
+                <div class="col-md-4">
+                    <label class="form-label" for="preferred_date">Preferred Date</label>
+                    <input type="date" class="form-control" id="preferred_date" name="preferred_date" value="{{ form_data.get('preferred_date', '') }}">
+                </div>
+                <div class="col-md-4">
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" id="is_date_flexible" name="is_date_flexible" {% if form_data.get('is_date_flexible') %}checked{% endif %}>
+                        <label class="form-check-label small" for="is_date_flexible">Dates are flexible</label>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label" for="expected_participants">Expected Participants</label>
+                    <input type="number" class="form-control {% if errors.expected_participants %}is-invalid{% endif %}" id="expected_participants" name="expected_participants" value="{{ form_data.get('expected_participants', '') }}" min="1" max="100000">
+                    {% if errors.expected_participants %}<div class="invalid-feedback">{{ errors.expected_participants }}</div>{% endif %}
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label" for="budget_inr">Estimated Budget (INR)</label>
+                <select class="form-select" id="budget_inr" name="budget_inr">
+                    {% for b in budget_options %}
+                    <option value="{{ b }}" {% if form_data.get('budget_inr') == b %}selected{% endif %}>{{ b }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label d-block">Required Services (select all that apply)</label>
+                <div class="row g-2">
+                    {% for svc in service_options %}
+                    <div class="col-md-4 col-sm-6">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="required_services" value="{{ svc }}" id="svc_{{ loop.index }}">
+                            <label class="form-check-label small" for="svc_{{ loop.index }}">{{ svc }}</label>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label" for="additional_requirements">Additional Requirements</label>
+                <textarea class="form-control" id="additional_requirements" name="additional_requirements" rows="4" maxlength="4000">{{ form_data.get('additional_requirements', '') }}</textarea>
+            </div>
+
+            <div class="mb-4">
+                <div class="form-check">
+                    <input class="form-check-input {% if errors.privacy_consent %}is-invalid{% endif %}" type="checkbox" id="privacy_consent" name="privacy_consent" required>
+                    <label class="form-check-label small" for="privacy_consent">
+                        I consent to EVOQ storing and processing these details to prepare a quotation, in accordance with the <a href="{{ url_for('main.privacy') }}" target="_blank">Privacy Policy</a>. *
+                    </label>
+                    {% if errors.privacy_consent %}<div class="invalid-feedback">{{ errors.privacy_consent }}</div>{% endif %}
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-evoq-primary btn-lg" id="submitQuoteBtn">Submit Quote Request</button>
+        </form>
+    </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+document.getElementById('quoteForm')?.addEventListener('submit', function() {
+    const btn = document.getElementById('submitQuoteBtn');
+    if (btn) { btn.disabled = true; btn.textContent = 'Submitting...'; }
+});
+</script>
+{% endblock %}

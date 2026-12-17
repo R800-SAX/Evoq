@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Verify Certificate — EVOQ{% endblock %}
+{% block content %}
+<section class="section-pad">
+    <div class="container" style="max-width: 640px;">
+        <p class="eyebrow mb-2">Verification</p>
+        <h1 class="h2 mb-3">Verify EVOQ Certificate</h1>
+        <form method="get" class="d-flex gap-2 mb-4">
+            <input type="text" class="form-control" name="code" value="{{ code }}" placeholder="Enter Certificate ID (e.g. CERT-XXXX)" required>
+            <button type="submit" class="btn btn-evoq-primary">Verify</button>
+        </form>
+        {% if code %}
+            {% if cert %}
+            <div class="card-evoq p-4 border-success">
+                <p class="eyebrow text-success mb-1">Valid Certificate</p>
+                <h2 class="h5 mb-1">{{ cert.recipient_name }}</h2>
+                <p class="small text-muted mb-0">{{ cert.title }} &middot; {{ cert.achievement }} &middot; Issued {{ cert.issued_at.strftime('%d %b %Y') }}</p>
+            </div>
+            {% else %}
+            <div class="alert alert-warning">No active certificate found for code <strong>{{ code }}</strong>.</div>
+            {% endif %}
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

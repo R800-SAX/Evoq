@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}{{ partner.name }} — EVOQ Partner{% endblock %}
+{% block content %}
+<section class="section-pad">
+    <div class="container">
+        <div class="row gy-4 align-items-center mb-4">
+            <div class="col-lg-3">
+                {% if partner.logo_filename %}
+                <img src="{{ url_for('static', filename='images/partners/' + partner.logo_filename) }}"
+                     alt="{{ partner.name }} logo" class="partner-logo mb-2"
+                     onerror="this.style.display='none'">
+                {% endif %}
+            </div>
+            <div class="col-lg-9">
+                <p class="eyebrow mb-2">{{ partner.role_label }}</p>
+                <h1 class="display-5 mb-3">{{ partner.name }}</h1>
+                <p class="lead text-muted mb-0">{{ partner.summary }}</p>
+            </div>
+        </div>
+
+        {% if partner.details %}
+        <div class="card-evoq p-4 mb-4">
+            <p class="mb-0">{{ partner.details }}</p>
+        </div>
+        {% endif %}
+
+        {% if partner.experiences %}
+        <div class="card-evoq p-4 mb-4">
+            <details open>
+                <summary class="fw-semibold" style="cursor: pointer; color: var(--evoq-forest);">
+                    The Robo Battleground's previous experience
+                </summary>
+                <p class="small text-muted mt-3 mb-0">
+                    {{ partner.experiences | selectattr('is_visible') | map(attribute='title') | join(' · ') }}
+                </p>
+            </details>
+        </div>
+        {% endif %}
+
+        <a href="{{ url_for('quotes.request_quote', category='robowars') }}" class="btn btn-evoq-primary">Request a RoboWars Quote</a>
+    </div>
+</section>
+{% endblock %}

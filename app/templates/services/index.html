@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Services — EVOQ{% endblock %}
+{% block content %}
+<section class="section-pad section-white">
+    <div class="container">
+        <p class="eyebrow mb-2">Our Services</p>
+        <h1 class="display-5 mb-3">Comprehensive event planning &amp; coordination.</h1>
+        <p class="text-muted mb-5" style="max-width: 720px;">
+            From conceptualization and venue coordination to sound, lighting, photography, and on-ground execution,
+            EVOQ tailors every service to your event's scale and requirements.
+        </p>
+
+        <div class="row g-4 mb-5">
+            {% set service_list = [
+                ("01", "Event Planning & Conceptualization", "End-to-end event ideation, scheduling, and structured planning."),
+                ("02", "Venue Selection & Coordination", "Helping identify, coordinate, and organize suitable venues."),
+                ("03", "Decoration & Theme Setup", "Theme-based styling, stage aesthetics, and venue setup."),
+                ("04", "Sound & Lighting Arrangements", "Audio-visual and lighting coordination for stages and arenas."),
+                ("05", "Event Logistics & Coordination", "Vendor alignment, timelines, and operational flow."),
+                ("06", "Guest and Participant Management", "Registrations, hospitality, and participant communication."),
+                ("07", "Photography & Videography", "Professional event photography, video coverage, and highlight reels."),
+                ("08", "Media Coverage & Promotion", "Event publicity, digital promotion, and social media visibility."),
+                ("09", "Technical Event Support", "On-ground technical coordination for robotics and hardware events."),
+                ("10", "On-ground Event Execution", "Dedicated event-day management and troubleshooting.")
+            ] %}
+            {% for num, title, desc in service_list %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card-evoq p-4 h-100">
+                    <span class="eyebrow mb-2">{{ num }}</span>
+                    <h2 class="h5 mb-2">{{ title }}</h2>
+                    <p class="small text-muted mb-0">{{ desc }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="card-evoq p-4 p-lg-5 mb-5" style="background-color: var(--evoq-ivory);">
+            <p class="eyebrow mb-2">EVOQ Media</p>
+            <h2 class="h3 mb-3">Media, Publicity &amp; Digital Promotion</h2>
+            <p class="text-muted mb-3">
+                Our dedicated <strong>EVOQ Media</strong> service vertical supports events with:
+            </p>
+            <div class="row g-3 small text-muted">
+                <div class="col-md-6">&bull; Digital event promotion</div>
+                <div class="col-md-6">&bull; Social media coverage</div>
+                <div class="col-md-6">&bull; Media coordination &amp; publicity support</div>
+                <div class="col-md-6">&bull; Press coverage opportunities (subject to availability and event requirements)</div>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="{{ url_for('main.contact') }}" class="btn btn-evoq-gold btn-lg">Plan Your Event</a>
+            <a href="{{ url_for('main.brochure') }}" target="_blank" rel="noopener noreferrer" class="btn btn-evoq-outline-dark btn-lg">View Technical Brochure (PDF)</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

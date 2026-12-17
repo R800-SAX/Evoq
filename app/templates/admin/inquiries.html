@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Event Inquiries — EVOQ Admin{% endblock %}
+{% block content %}
+<section class="section-pad">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+            <div>
+                <p class="eyebrow mb-1">Admin</p>
+                <h1 class="h2 mb-0">Event Inquiries</h1>
+            </div>
+            <form method="get" class="d-flex gap-2">
+                <select class="form-select form-select-sm" name="status">
+                    <option value="">All Statuses</option>
+                    {% for s in ["New", "Reviewed", "Contacted", "Closed"] %}
+                    <option value="{{ s }}" {% if status_filter == s %}selected{% endif %}>{{ s }}</option>
+                    {% endfor %}
+                </select>
+                <button type="submit" class="btn btn-evoq-dark btn-sm">Filter</button>
+            </form>
+        </div>
+
+        {% if inquiries %}
+        <div class="row g-3">
+            {% for inq in inquiries %}
+            <div class="col-12">
+                <div class="card-evoq p-4">
+                    <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-2">
+                        <div>
+                            <h2 class="h5 mb-1">{{ inq.subject }}</h2>
+                            <p class="small text-muted mb-0">
+                                <strong>{{ inq.full_name }}</strong> &middot; {{ inq.email }}
+                                {% if inq.phone %} &middot; {{ inq.phone }}{% endif %}
+                                {% if inq.organization %} &middot; {{ inq.organization }}{% endif %}
+                            </p>
+                        </div>
+                        <form method="post" class="d-flex gap-2 align-items-center">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <input type="hidden" name="inquiry_id" value="{{ inq.id }}">
+                            <select class="form-select form-select-sm" name="status">
+                                {% for s in ["New", "Reviewed", "Contacted", "Closed"] %}
+                                <option value="{{ s }}" {% if inq.status == s %}selected{% endif %}>{{ s }}</option>
+                                {% endfor %}
+                            </select>
+                            <button type="submit" class="btn btn-evoq-gold btn-sm">Update</button>
+                        </form>
+                    </div>
+                    <pre class="small text-muted mb-0" style="white-space: pre-wrap; font-family: inherit;">{{ inq.message }}</pre>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="card-evoq p-5 text-center">
+            <p class="text-muted mb-0">No event inquiries found.</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

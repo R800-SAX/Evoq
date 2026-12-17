@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% block title %}Contact &amp; Event Inquiry — EVOQ{% endblock %}
+{% block content %}
+<section class="section-pad section-white">
+    <div class="container">
+        <div class="row gy-5">
+            <div class="col-lg-4">
+                <p class="eyebrow mb-2">Contact</p>
+                <h1 class="display-6 mb-3">Let's Create Something Memorable.</h1>
+                <p class="text-muted mb-4">
+                    Have an event in mind? Tell us what you're planning, and let's explore how EVOQ can bring it to life.
+                </p>
+
+                <div class="card-evoq p-4 mb-3">
+                    <p class="eyebrow mb-1">Location</p>
+                    <p class="mb-0 fw-semibold">Jaipur, Rajasthan, India</p>
+                </div>
+
+                {% if business_email %}
+                <div class="card-evoq p-4 mb-3">
+                    <p class="eyebrow mb-1">Business Email</p>
+                    <a href="mailto:{{ business_email }}" class="text-decoration-none fw-semibold" style="color: var(--evoq-black);">{{ business_email }}</a>
+                </div>
+                {% endif %}
+
+                {% if whatsapp_number %}
+                <div class="card-evoq p-4">
+                    <p class="eyebrow mb-1">Phone &amp; WhatsApp</p>
+                    <p class="mb-2 fw-semibold"><a href="tel:+{{ whatsapp_number }}" class="text-decoration-none" style="color: var(--evoq-black);">+{{ whatsapp_number[:2] }} {{ whatsapp_number[2:] }}</a></p>
+                    <a href="https://wa.me/{{ whatsapp_number }}?text=Hello%20EVOQ%20Team!%20I%20am%20interested%20in%20planning%20an%20event.%20I%20would%20like%20to%20discuss%20the%20requirements%20and%20get%20more%20details."
+                       target="_blank" rel="noopener noreferrer" class="btn btn-evoq-outline-dark btn-sm">
+                        Chat on WhatsApp
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="col-lg-8">
+                {% if submitted_wa_url %}
+                <div class="alert alert-success d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+                    <span>Want to continue this conversation on WhatsApp?</span>
+                    <a href="{{ submitted_wa_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-success">Send on WhatsApp</a>
+                </div>
+                {% endif %}
+
+                <form method="post" class="card-evoq p-4 p-lg-5" id="inquiryForm">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="submission_token" value="{{ submission_token }}">
+                    <div style="display:none;" aria-hidden="true">
+                        <input type="text" name="website" tabindex="-1" autocomplete="off">
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label" for="full_name">Full Name *</label>
+                            <input type="text" class="form-control" id="full_name" name="full_name" required maxlength="120">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="email">Email Address *</label>
+                            <input type="email" class="form-control" id="email" name="email" required maxlength="150">
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label" for="phone">Phone Number *</label>
+                            <input type="tel" class="form-control" id="phone" name="phone" required maxlength="30">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="organization">Organization (optional)</label>
+                            <input type="text" class="form-control" id="organization" name="organization" maxlength="150">
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label" for="event_category">Event Category *</label>
+                            <select class="form-select" id="event_category" name="event_category" required>
+                                <option value="">Select category...</option>
+                                <option value="College">College</option>
+                                <option value="Technical">Technical</option>
+                                <option value="Corporate">Corporate</option>
+                                <option value="Private">Private</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="event_date">Event Date</label>
+                            <input type="date" class="form-control" id="event_date" name="event_date">
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label" for="expected_guests">Expected Number of Guests</label>
+                            <input type="number" class="form-control" id="expected_guests" name="expected_guests" min="1" placeholder="e.g. 250">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label" for="event_location">Event Location</label>
+                            <input type="text" class="form-control" id="event_location" name="event_location" placeholder="City / Venue">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label" for="budget_range">Approximate Budget</label>
+                            <select class="form-select" id="budget_range" name="budget_range">
+                                <option value="Not decided">Not decided</option>
+                                <option value="Under INR 50,000">Under INR 50,000</option>
+                                <option value="INR 50,000 - 1,50,000">INR 50,000 - 1,50,000</option>
+                                <option value="INR 1,50,000 - 3,00,000">INR 1,50,000 - 3,00,000</option>
+                                <option value="Above INR 3,00,000">Above INR 3,00,000</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label" for="requirements">Event Requirements / Additional Details</label>
+                        <textarea class="form-control" id="requirements" name="requirements" rows="4" placeholder="Tell us about your event vision, venue status, or specific services needed..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-evoq-gold btn-lg" id="inquirySubmitBtn">Start Planning Your Event</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+document.getElementById('inquiryForm')?.addEventListener('submit', function() {
+    const btn = document.getElementById('inquirySubmitBtn');
+    if (btn) { btn.disabled = true; btn.textContent = 'Submitting...'; }
+});
+</script>
+{% endblock %}

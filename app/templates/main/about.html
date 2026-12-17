@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}About — EVOQ{% endblock %}
+{% block content %}
+<section class="section-pad section-white">
+    <div class="container">
+        <p class="eyebrow mb-2">About EVOQ</p>
+        <h1 class="display-5 mb-4">Creativity, Coordination &amp; Meaningful Experiences.</h1>
+        <div class="row gy-4 align-items-start">
+            <div class="col-lg-7">
+                <p class="lead text-muted mb-3">
+                    EVOQ is an emerging event management startup built around creativity, coordination and meaningful experiences.
+                </p>
+                <p class="text-muted mb-3">
+                    We work across college festivals, technical competitions, corporate gatherings and private celebrations.
+                    Our approach is simple: understand the idea, plan every detail and bring it to life with the right people and execution.
+                </p>
+                <p class="text-muted mb-4">
+                    We believe every event deserves thoughtful planning and a memorable experience—whether it is a campus-wide techfest, a focused robotics competition, an annual corporate gathering, or a personal celebration.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="{{ url_for('services.index') }}" class="btn btn-evoq-dark">Explore Our Services</a>
+                    <a href="{{ url_for('main.contact') }}" class="btn btn-evoq-gold">Plan Your Event</a>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="card-evoq p-4" style="background-color: var(--evoq-ivory);">
+                    <p class="eyebrow mb-3">Our Approach</p>
+                    <div class="mb-3">
+                        <h2 class="h6 mb-1">1. Understand the Vision</h2>
+                        <p class="small text-muted mb-0">We align on your goals, audience, venue constraints, and budget before proposing a plan.</p>
+                    </div>
+                    <div class="mb-3">
+                        <h2 class="h6 mb-1">2. Structured Planning</h2>
+                        <p class="small text-muted mb-0">Clear schedules, vendor coordination, sound &amp; lighting, and technical requirements mapped out in advance.</p>
+                    </div>
+                    <div>
+                        <h2 class="h6 mb-1">3. Calm On-Ground Execution</h2>
+                        <p class="small text-muted mb-0">Dedicated event-day coordination, guest management, and media coverage so you can focus on your guests.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-pad">
+    <div class="container">
+        <p class="eyebrow mb-2">Our Team</p>
+        <h2 class="h1 mb-4">The Founders</h2>
+        <div class="row g-4">
+            {% for founder in founders %}
+            <div class="col-md-4">
+                <div class="card-evoq p-3 h-100">
+                    <div class="founder-portrait-wrap mb-3">
+                        {% if founder.photo_filename %}
+                        <img src="{{ url_for('static', filename='images/founders/' + founder.photo_filename) }}"
+                             alt="{{ founder.name }}"
+                             style="object-position: {{ founder.object_position or '50% 20%' }};"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <span class="founder-initials" style="display:none;">{{ founder.name.split()[0][0] }}{{ founder.name.split()[-1][0] }}</span>
+                        {% else %}
+                        <span class="founder-initials">{{ founder.name.split()[0][0] }}{{ founder.name.split()[-1][0] }}</span>
+                        {% endif %}
+                    </div>
+                    <h3 class="h5 mb-1">{{ founder.name }}</h3>
+                    <p class="small text-muted mb-0">{{ founder.designation }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Admin — EVOQ{% endblock %}
+{% block content %}
+<section class="section-pad">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+            <div>
+                <p class="eyebrow mb-1">Admin Console</p>
+                <h1 class="h2 mb-0">Operations Overview</h1>
+            </div>
+            <div class="d-flex gap-2 flex-wrap">
+                <a href="{{ url_for('admin.inquiries_inbox') }}" class="btn btn-evoq-gold btn-sm">Event Inquiries</a>
+                <a href="{{ url_for('admin.quotes_inbox') }}" class="btn btn-evoq-outline-dark btn-sm">Quote Inbox</a>
+                <a href="{{ url_for('admin.manage_events') }}" class="btn btn-evoq-outline-dark btn-sm">Events</a>
+                <a href="{{ url_for('admin.checkin') }}" class="btn btn-evoq-outline-dark btn-sm">QR Check-in</a>
+                <a href="{{ url_for('admin.manage_founders') }}" class="btn btn-evoq-outline-dark btn-sm">Founders</a>
+            </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-lg-3"><div class="card-evoq p-3"><div class="small text-muted">Total Quotes</div><div class="fs-3 fw-bold">{{ stats.quote_requests }}</div></div></div>
+            <div class="col-6 col-lg-3"><div class="card-evoq p-3"><div class="small text-muted">New Quotes</div><div class="fs-3 fw-bold">{{ stats.new_quotes }}</div></div></div>
+            <div class="col-6 col-lg-3"><div class="card-evoq p-3"><div class="small text-muted">Events</div><div class="fs-3 fw-bold">{{ stats.events }}</div></div></div>
+            <div class="col-6 col-lg-3"><div class="card-evoq p-3"><div class="small text-muted">Registrations</div><div class="fs-3 fw-bold">{{ stats.registrations }}</div></div></div>
+        </div>
+
+        <div class="card-evoq p-4">
+            <h2 class="h5 mb-3">Recent Quote Requests</h2>
+            {% if recent_quotes %}
+            <div class="table-responsive">
+                <table class="table table-sm mb-0">
+                    <thead><tr><th>Ref</th><th>Client</th><th>Event Type</th><th>Status</th><th></th></tr></thead>
+                    <tbody>
+                        {% for qr in recent_quotes %}
+                        <tr>
+                            <td>{{ qr.reference_code }}</td>
+                            <td>{{ qr.full_name }}</td>
+                            <td>{{ qr.event_type }}</td>
+                            <td><span class="badge bg-secondary">{{ qr.status }}</span></td>
+                            <td><a href="{{ url_for('admin.quote_detail', quote_id=qr.id) }}" class="small">Open</a></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p class="small text-muted mb-0">No quote requests yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

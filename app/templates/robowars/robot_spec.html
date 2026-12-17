@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Robot Specifications — EVOQ{% endblock %}
+{% block content %}
+<section class="section-pad">
+    <div class="container" style="max-width: 680px;">
+        <h1 class="h2 mb-3">Robot Specifications — {{ team.name }}</h1>
+        <form method="post" class="card-evoq p-4">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="mb-3">
+                <label class="form-label" for="robot_name">Robot Name *</label>
+                <input type="text" class="form-control" id="robot_name" name="robot_name" value="{{ spec.robot_name if spec else '' }}" required>
+            </div>
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label class="form-label" for="weight_kg">Weight (kg) *</label>
+                    <input type="number" step="0.01" class="form-control" id="weight_kg" name="weight_kg" value="{{ spec.weight_kg if spec else '' }}" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="dimensions">Dimensions</label>
+                    <input type="text" class="form-control" id="dimensions" name="dimensions" value="{{ spec.dimensions if spec else '' }}">
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="weapon_type">Weapon Type</label>
+                <input type="text" class="form-control" id="weapon_type" name="weapon_type" value="{{ spec.weapon_type if spec else '' }}">
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="safety_notes">Safety Notes</label>
+                <textarea class="form-control" id="safety_notes" name="safety_notes" rows="3">{{ spec.safety_notes if spec else '' }}</textarea>
+            </div>
+            <button type="submit" class="btn btn-evoq-primary">Save Specifications</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

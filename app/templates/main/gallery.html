@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Gallery — EVOQ{% endblock %}
+{% block content %}
+<section class="section-pad">
+    <div class="container">
+        <p class="eyebrow mb-2">Gallery</p>
+        <h1 class="h1 mb-4">Event Moments</h1>
+        {% if items %}
+        <div class="row g-4">
+            {% for item in items %}
+            <div class="col-md-4">
+                <div class="card-evoq p-3 h-100">
+                    <img src="{{ url_for('static', filename='uploads/' + item.image_filename) }}" alt="{{ item.title }}" class="img-fluid rounded mb-2">
+                    <h3 class="h6 mb-1">{{ item.title }}</h3>
+                    {% if item.caption %}<p class="small text-muted mb-0">{{ item.caption }}</p>{% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="card-evoq p-5 text-center">
+            <p class="text-muted mb-0">Authorized event photography will appear here as events are published.</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

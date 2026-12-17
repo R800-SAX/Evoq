@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}RoboWars Hub — EVOQ{% endblock %}
+{% block content %}
+<section class="section-pad">
+    <div class="container">
+        <p class="eyebrow mb-2">RoboWars Operations</p>
+        <h1 class="display-5 mb-3">RoboWars Hub</h1>
+        <p class="text-muted mb-4">Live tournament schedules, match results and announcements.</p>
+
+        {% if matches %}
+        <div class="card-evoq p-4 mb-4">
+            <h2 class="h5 mb-3">Match Schedule</h2>
+            <div class="table-responsive">
+                <table class="table table-sm mb-0">
+                    <thead><tr><th>Round</th><th>Matchup</th><th>Arena</th><th>Status</th></tr></thead>
+                    <tbody>
+                        {% for m in matches %}
+                        <tr>
+                            <td>{{ m.round_name }}</td>
+                            <td>{{ m.team_a.name if m.team_a else 'TBA' }} vs {{ m.team_b.name if m.team_b else 'TBA' }}</td>
+                            <td>{{ m.arena_label }}</td>
+                            <td>{{ m.status }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% else %}
+        <div class="card-evoq p-4 mb-4 text-center">
+            <p class="text-muted mb-0">No active RoboWars matches scheduled yet.</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
