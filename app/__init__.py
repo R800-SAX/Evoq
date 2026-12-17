@@ -109,3 +109,6 @@ def create_app(config_name: str | None = None) -> Flask:
         click.echo(f"Super admin {email_norm} created.")
 
     return app
+
+
+app = create_app(os.environ.get("FLASK_ENV", "development"))
