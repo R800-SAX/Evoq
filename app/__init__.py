@@ -112,3 +112,9 @@ def create_app(config_name: str | None = None) -> Flask:
 
 
 app = create_app(os.environ.get("FLASK_ENV", "development"))
+
+if not app.config.get("TESTING"):
+    with app.app_context():
+        db.create_all()
+        from app.utils.seed import seed_initial_data
+        seed_initial_data()
