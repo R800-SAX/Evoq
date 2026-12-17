@@ -32,7 +32,10 @@ class Config:
 
     # Mail / SMTP (Optional)
     SMTP_HOST = os.environ.get("SMTP_HOST") or os.environ.get("MAIL_SERVER", "")
-    SMTP_PORT = int(os.environ.get("SMTP_PORT") or os.environ.get("MAIL_PORT") or 587)
+    try:
+        SMTP_PORT = int((os.environ.get("SMTP_PORT") or os.environ.get("MAIL_PORT") or "587").strip())
+    except ValueError:
+        SMTP_PORT = 587
     SMTP_USERNAME = os.environ.get("SMTP_USERNAME") or os.environ.get("MAIL_USERNAME", "")
     SMTP_PASSWORD = os.environ.get("SMTP_PASSWORD") or os.environ.get("MAIL_PASSWORD", "")
     EVOQ_RECEIVER_EMAIL = os.environ.get("EVOQ_RECEIVER_EMAIL", "")
